@@ -24,7 +24,7 @@ gem 'uglifier', '>= 1.3.0'
 gem 'jquery-rails', '~> 4.3.1'
 gem 'jquery-rails-cdn', '~> 1.0.3'
 # Use CoffeeScript for .coffee assets and views
-gem 'coffee-rails', '~> 4.2.2'
+gem 'coffee-rails', '~> 5.0'
 # Turbolinks makes following links in your web application faster. Read more: https://github.com/rails/turbolinks
 gem 'turbolinks'
 gem 'jquery-turbolinks', '~> 2.1.0'
