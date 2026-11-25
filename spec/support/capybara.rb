@@ -38,3 +38,19 @@ RSpec.configure do |config|
     end
   end
 end
+
+module ReloadHelpers
+  # The page reloads after a successful post; Chrome can raise this while the
+  # old document is being replaced. Retry until the new one answers.
+  def after_reload
+    tries = 0
+    begin
+      yield
+    rescue Selenium::WebDriver::Error::UnknownError => e
+      raise unless e.message.include?('does not belong to the document') && (tries += 1) < 5
+      sleep 0.2
+      retry
+    end
+  end
+end
+RSpec.configure { |config| config.include ReloadHelpers, type: :feature }

@@ -26,7 +26,7 @@ RSpec.describe 'Dropping images on the post form', type: :feature, js: true do
     fill_in 'post_title', with: title
     fill_in 'post_content', with: 'with pictures'
     click_button 'Create Post'
-    expect(page).to have_content(title) # page reloads after success
+    after_reload { expect(page).to have_content(title) } # page reloads after success
   end
 
   it 'highlights the drop zone when a drag enters the page' do

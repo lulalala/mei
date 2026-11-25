@@ -1,5 +1,0 @@
-<div class="images <%= @images.size > 1 ? 'multi' : 'single' %>">
-  <% @images.each do |image| %>
-    <%= image.presenter.linked_display %>
-  <% end %>
-</div>

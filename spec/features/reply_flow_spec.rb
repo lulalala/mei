@@ -13,19 +13,6 @@ RSpec.describe 'Replying to a topic', type: :feature, js: true do
 
   before { visit "/#{board.seo_name}" }
 
-  # The page reloads after a successful post; Chrome can raise this while the
-  # old document is being replaced. Retry until the new one answers.
-  def after_reload
-    tries = 0
-    begin
-      yield
-    rescue Selenium::WebDriver::Error::UnknownError => e
-      raise unless e.message.include?('does not belong to the document') && (tries += 1) < 5
-      sleep 0.2
-      retry
-    end
-  end
-
   def post_el(pos)
     find("article.post[data-pos='#{pos}']")
   end
