@@ -8,7 +8,7 @@ describe PruneJob do
     end
 
     board.stub(:config) {
-      Settingslogic.new({
+      Settei::Base.new({
         'pagination' => {
           'per_page' => 2,
           'max_page' => 2

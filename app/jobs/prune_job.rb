@@ -29,8 +29,8 @@ class PruneJob < ActiveJob::Base
     selector_class = ::Pruner.const_get(prune[:selector_class])
     remover_class = ::Pruner.const_get(prune[:remover_class])
 
-    selector_options = prune[:selector_options].symbolize_keys!
-    remover_options = prune[:remover_options].symbolize_keys!
+    selector_options = (prune[:selector_options] || {}).to_h.symbolize_keys
+    remover_options = (prune[:remover_options] || {}).to_h.symbolize_keys
 
     ids = selector_class.new(board, per_page * max_page, selector_options).perform
     remover_class.new(board, ids, remover_options).perform
