@@ -35,7 +35,7 @@ class ImageUpload {
       dataType: 'json',
       paramName: 'images[]',
       dropZone: this.form.find('.file-section')
-    }).bind('fileuploaddone', (e, data) => {
+    }).on('fileuploaddone', (e, data) => {
       for (const file of data.result.images) {
         if (file.id !== null) {
           $(`<input type='hidden' name='post[image_ids][]' value='${file.id}' />`).insertAfter(this.statusLabel);
@@ -44,13 +44,13 @@ class ImageUpload {
           this.failed += 1;
         }
       }
-    }).bind(
+    }).on(
       'fileuploadadd', this.updateStatus
-    ).bind(
+    ).on(
       'fileuploadalways', this.updateStatus
-    ).bind(
+    ).on(
       'fileuploadstop', this.updateStatus
-    ).bind(
+    ).on(
       'fileuploadstop', this.submitForm
     );
   }
