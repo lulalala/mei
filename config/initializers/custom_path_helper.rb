@@ -1,12 +1,18 @@
 module CustomPathHelper
   def post_path(post, options = {})
-    options.merge!(anchor:post.presenter.dom_id) if post.pos != 1
-    topic_path(post.topic, options)
+    topic_path(post.topic, with_post_anchor(post, options))
   end
 
   def post_url(post, options = {})
-    options.merge!(anchor:post.presenter.dom_id) if post.pos != 1
-    topic_utl(post.topic, options)
+    topic_url(post.topic, with_post_anchor(post, options))
+  end
+
+private
+
+  # The first post is the topic itself; any other is anchored.
+  # Returns a new hash: the caller's options are left alone.
+  def with_post_anchor(post, options)
+    post.pos == 1 ? options : options.merge(anchor: post.presenter.dom_id)
   end
 end
 
