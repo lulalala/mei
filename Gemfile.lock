@@ -429,6 +429,7 @@ DEPENDENCIES
   sprockets (~> 4.2)
   sprockets-rails
   sqlite3 (~> 2.1)
+  ssrf_filter (~> 1.1)
   terser (~> 1.2)
   timecop (~> 0.9.1)
   tzinfo-data

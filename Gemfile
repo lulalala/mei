@@ -59,6 +59,7 @@ gem 'sitemap_generator', '~> 5.0.5'
 # Image
 gem 'mini_magick', '~> 4.9'
 gem 'carrierwave', '~> 3.1'
+gem 'ssrf_filter', '~> 1.1' # also used directly: RemoteImageChecker
 gem 'fastimage', '~> 1.7.0'
 
 # Assets

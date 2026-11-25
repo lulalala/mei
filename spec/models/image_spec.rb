@@ -25,10 +25,36 @@ RSpec.describe Image, type: :model do
     expect(Image.new(image: txt)).not_to be_valid
   end
 
+  # Anyone can make the server look at a URL by pasting it into a post, so it
+  # must never contact the server's own or private network.
+  describe '#remote_image_url= with an internal address' do
+    # A listener on the loopback interface stands in for an internal service.
+    let!(:listener) { TCPServer.new('127.0.0.1', 0) }
+    let(:url) { "http://127.0.0.1:#{listener.addr[1]}/internal-admin" }
+    after { listener.close }
+
+    def connection_attempted?
+      !IO.select([listener], nil, nil, 0.5).nil?
+    end
+
+    it 'never sends a request to it' do
+      Image.new(remote_image_url: url)
+
+      expect(connection_attempted?).to eq(false)
+    end
+
+    it 'is rejected as not an image' do
+      image = Image.new(remote_image_url: url)
+
+      expect(image).not_to be_valid
+      expect(image.errors.added?(:image, :invalid_image_file)).to eq(true)
+    end
+  end
+
   describe '#remote_image_url=' do
     let(:url) { 'http://example.com/a.jpg' }
     let(:checker) { double(content_length: 1.kilobyte, type: :jpeg) }
-    before { allow(FastImage).to receive(:new).with(url).and_return(checker) }
+    before { allow(RemoteImageChecker).to receive(:new).with(url).and_return(checker) }
 
     it 'remembers the source url' do
       expect(Image.new(remote_image_url: url).remote_url).to eq(url)

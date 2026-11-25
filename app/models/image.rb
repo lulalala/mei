@@ -15,7 +15,9 @@ class Image < ApplicationRecord
 
     # Check file type and size before Carrierwave fetches it.
     # Store invalid reason for Rails validation later on.
-    checker = FastImage.new(url)
+    # The url comes from a post, so the check must not reach into our own
+    # network: RemoteImageChecker refuses private addresses.
+    checker = RemoteImageChecker.new(url)
     @invalid_reason = nil
 
     if checker.content_length.present? && checker.content_length > 5.megabytes
