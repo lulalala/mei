@@ -23,7 +23,8 @@ class RemoteImageFetcher
   # FastImage (2.x) recognises these, but nothing downstream can process or
   # display them yet (ImageMagick delegates, browsers), and ImageMagick would
   # raise on the file. Refused, as they were before FastImage learned them.
-  # A stop-gap: an explicit list of accepted types should replace this.
+  # A stop-gap: an explicit list of accepted types should replace this
+  # (https://github.com/lulalala/mei/issues/22).
   NOT_YET_SUPPORTED = %i[avif heic jxl].freeze
 
   Result = Struct.new(:file, :type, :error) do
