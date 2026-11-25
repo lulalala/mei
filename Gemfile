@@ -101,4 +101,4 @@ end
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 
-gem 'sqlite3', '~> 1.6.0', group: :test # local test DB; no server needed
+gem 'sqlite3', '~> 2.1', group: :test # local test DB; no server needed
