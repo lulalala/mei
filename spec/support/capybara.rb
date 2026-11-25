@@ -1,10 +1,11 @@
 require 'capybara/rspec'
 
-# Optional: path to a chromedriver matching the installed Chrome.
-Selenium::WebDriver::Chrome::Service.driver_path = ENV['CHROMEDRIVER_PATH'] if ENV['CHROMEDRIVER_PATH']
+# Drivers are downloaded by Selenium Manager (selenium-webdriver >= 4.11).
+# BROWSER=firefox runs the browser specs in Firefox instead of Chrome.
 
-# Capybara 3.39 resets Chrome with Storage.clearDataForOrigin(origin: '*'),
-# which current Chrome rejects ("* is not a valid URL"). Clear cookies instead.
+# Capybara (3.39 and 3.40) resets Chrome with
+# Storage.clearDataForOrigin(origin: '*'), which current Chrome rejects
+# ("* is not a valid URL"). Clear cookies instead.
 module ChromeResetShim
   private
 
@@ -26,7 +27,15 @@ Capybara.register_driver :headless_chrome do |app|
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
 end
 
-Capybara.javascript_driver = :headless_chrome
+Capybara.register_driver :headless_firefox do |app|
+  options = Selenium::WebDriver::Firefox::Options.new
+  options.add_argument('-headless')
+  options.add_argument('--width=1400')
+  options.add_argument('--height=1000')
+  Capybara::Selenium::Driver.new(app, browser: :firefox, options: options)
+end
+
+Capybara.javascript_driver = ENV['BROWSER'].to_s == 'firefox' ? :headless_firefox : :headless_chrome
 Capybara.server = :puma, { Silent: true }
 
 # Feature specs run with a real browser against the app. Rails shares the
