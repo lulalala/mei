@@ -8,7 +8,8 @@ end
 gem 'bundler', '>= 1.8.4'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 6.1.7'
+gem 'rails', '~> 7.0.8'
+gem 'sprockets-rails' # no longer a dependency of rails 7
 # database
 gem 'pg', '~> 1.4.0'
 # Use Puma as the app server
@@ -90,16 +91,12 @@ group :development, :test do
   gem 'capybara', '~> 3.40'
   gem 'selenium-webdriver', '~> 4.11'
 
-  # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
-  gem 'spring', '~> 2.1'
-  gem 'spring-watcher-listen', '~> 2.0.0'
 
   gem 'mysql2', '~> 0.5.1' # Sequel Pro is too good that I can't escape MySQL
 end
 
 group :test, :darwin do
-  gem 'rspec-rails', '~> 4.1'
-  gem 'spring-commands-rspec', '~> 1.0.4'
+  gem 'rspec-rails', '~> 6.0'
   gem 'guard-rspec', '~> 4.7'
   gem 'rb-fsevent', '~> 0.10.2'
   gem 'factory_bot_rails', '~> 6.2'
