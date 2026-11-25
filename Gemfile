@@ -8,12 +8,12 @@ end
 gem 'bundler', '>= 1.8.4'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.0.8'
+gem 'rails', '~> 7.1.0'
 gem 'sprockets-rails' # no longer a dependency of rails 7
 # database
 gem 'pg', '~> 1.4.0'
 # Use Puma as the app server
-gem 'puma', '~> 5.6'
+gem 'puma', '~> 6.4'
 # Use SCSS for stylesheets
 gem 'sassc-rails', '~> 2.1'
 gem 'sprockets', '~> 4.2'
@@ -102,8 +102,5 @@ end
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 
-# Pinned to last releases supporting Ruby 2.7 (temporary, for running the app on a modern machine)
-gem 'ffi', '~> 1.15.5'
-gem 'nokogiri', '~> 1.13.10'
 gem 'sqlite3', '~> 1.6.0', group: :test # local test DB; no server needed
 gem 'psych', '< 4' # YAML.load with aliases (settei); revisit in the Rails 7.1 step

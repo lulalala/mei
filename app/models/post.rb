@@ -11,7 +11,7 @@ class Post < ApplicationRecord
   has_many :parents, through: :links_as_child, source: :ancestor
   has_many :children, through: :links_as_parent, source: :descendant
 
-  serialize :options, Array
+  serialize :options, type: Array, coder: YAML
 
   nilify_blanks
 

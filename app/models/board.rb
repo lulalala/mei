@@ -1,7 +1,7 @@
 class Board < ApplicationRecord
   has_many :topics, inverse_of: :board
 
-  serialize :config, BoardConfigSerializer
+  serialize :config, coder: BoardConfigSerializer
   def config
     @cascaded_config ||= begin
       global_config = Setting.dig_and_wrap(:board)

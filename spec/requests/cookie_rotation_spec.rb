@@ -13,11 +13,11 @@ RSpec.describe 'Cookie key rotation' do
   # Cookie header value as written by an app using the given key generator.
   def cookie_header(key_generator)
     env = Rails.application.env_config.merge('action_dispatch.key_generator' => key_generator)
-    headers = {}
+    response = ActionDispatch::Response.new
     jar = ActionDispatch::Request.new(env).cookie_jar
     jar.encrypted['_mei_session'] = { value: data }
-    jar.write(headers)
-    headers['Set-Cookie'][/_mei_session=[^;]+/]
+    jar.write(response)
+    Array(response.get_header('set-cookie')).join("\n")[/_mei_session=[^;\n]+/]
   end
 
   # What the running app reads from a request carrying that cookie.
