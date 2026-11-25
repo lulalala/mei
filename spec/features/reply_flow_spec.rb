@@ -50,6 +50,20 @@ RSpec.describe 'Replying to a topic', type: :feature, js: true do
       expect(page).not_to have_css('#reply-container', visible: true)
     end
 
+    it 'puts the cursor in the text box when replying again' do
+      post_el(1).click_link 'Reply'
+      expect(page).to have_css('#reply-container textarea')
+
+      # quoting another post (insertRef focuses the box) ...
+      post_el(9).click_link 'Reply'
+      expect(page.evaluate_script('document.activeElement.id')).to eq('post_content')
+
+      # ... and replying to the first post again (focuses without quoting)
+      page.execute_script('document.activeElement.blur()')
+      post_el(1).click_link 'Reply'
+      expect(page.evaluate_script('document.activeElement.id')).to eq('post_content')
+    end
+
     it 'posts a reply linked to the quoted post' do
       post_el(9).click_link 'Reply'
       within('#reply-container') do

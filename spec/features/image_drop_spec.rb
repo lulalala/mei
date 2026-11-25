@@ -55,6 +55,31 @@ RSpec.describe 'Dropping images on the post form', type: :feature, js: true do
     expect(page).to have_css('article.post .images.multi img', count: 2)
   end
 
+  it 'holds the form back while uploading, then submits it by itself' do
+    # Delay the image upload request so the form is submitted mid-upload.
+    page.execute_script(<<~JS)
+      var open = XMLHttpRequest.prototype.open, send = XMLHttpRequest.prototype.send;
+      XMLHttpRequest.prototype.open = function (method, url) { this.__url = url; return open.apply(this, arguments); };
+      XMLHttpRequest.prototype.send = function () {
+        var xhr = this, args = arguments;
+        if (/\\/images/.test(xhr.__url)) { setTimeout(function () { send.apply(xhr, args); }, 1500); }
+        else { send.apply(xhr, args); }
+      };
+    JS
+
+    fill_in 'post_title', with: 'late upload'
+    fill_in 'post_content', with: 'sent before the upload ended'
+    zone.drop(jpg)
+    active_uploads = -> { page.evaluate_script("$('input[data-behavior~=upload]').first().fileupload('active')") }
+    Timeout.timeout(3) { sleep 0.05 until active_uploads.call == 1 }
+
+    click_button 'Create Post'
+    expect(Post.count).to eq(0) # held back: the upload is still running
+
+    after_reload { expect(page).to have_content('late upload') } # submitted once it finished
+    expect(Post.last.images.size).to eq(1)
+  end
+
   it 'accumulates files from successive drops' do
     zone.drop(jpg)
     expect(page).to have_css('.status', text: '1 uploaded')
