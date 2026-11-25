@@ -26,7 +26,7 @@ describe PostForm do
 
     context "opening new thread with image only" do
       let(:file){
-        Rack::Test::UploadedFile.new(File.join(ActionController::TestCase.fixture_path, 'files/sample.jpg'), 'image/jpeg')
+        Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/sample.jpg'), 'image/jpeg')
       }
       let(:params){
         ActionController::Parameters.new(
