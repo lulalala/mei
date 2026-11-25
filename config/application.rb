@@ -20,7 +20,7 @@ Bundler.require(*Rails.groups)
 module Mei
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 6.1
+    config.load_defaults 7.0
 
     # Allow per-attribute error formats (see config/locales/en.yml)
     config.active_model.i18n_customize_full_message = true
