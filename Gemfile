@@ -39,7 +39,7 @@ gem 'sdoc', '~> 1.0', group: :doc
 # Use Capistrano for deployment
 # gem 'capistrano-rails', group: :development
 
-gem 'view_component', '~> 3.27'
+gem 'view_component', '~> 4.0'
 gem 'kaminari', '~> 1.2.2'
 gem 'auto_html', '~> 1.6.4'
 gem 'lulalala_presenter', "~> 0.1.0"
@@ -58,7 +58,7 @@ gem 'sitemap_generator', '~> 5.0.5'
 
 # Image
 gem 'mini_magick', '~> 4.9'
-gem 'carrierwave', '~> 2.2.0'
+gem 'carrierwave', '~> 3.1'
 gem 'fastimage', '~> 1.7.0'
 
 # Assets
