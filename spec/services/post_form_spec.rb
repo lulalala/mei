@@ -75,7 +75,7 @@ describe PostForm do
       }
       it "returns false" do
         subject.valid?.should == false
-        subject.errors.adequate.messages.should_not be_empty
+        subject.errors.full_messages.should include('Image or content is required.')
       end
     end
 

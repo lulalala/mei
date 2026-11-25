@@ -70,8 +70,8 @@ class PostForm
     [post, topic].each do |object|
       if !object.valid?
         validity = false
-        object.errors.adequate.each do |error|
-          errors.adequate.import(error)
+        object.errors.each do |error|
+          errors.import(error)
         end
       end
     end

@@ -1,0 +1,31 @@
+<%= form_for(@post_form, url: helpers.posts_path(format: 'json'), remote:true, data:{type: :json}) do |f| %>
+  <% if @post_form.new_topic? %>
+    <%= f.hidden_field :board_id %>
+  <% else %>
+    <%= f.hidden_field :topic_id %>
+  <% end %>
+
+  <% if @post_form.new_topic? %>
+    <div class="field">
+      <%= f.label :title %>
+      <%= f.text_field :title, autocomplete:'off' %>
+    </div>
+  <% end %>
+  <div class="field">
+    <%= f.label :author %>
+    <%= f.text_field :author %>
+  </div>
+  <div class="field">
+    <%= f.label :options_raw %>
+    <%= f.text_field :options_raw %>
+  </div>
+  <% if @post_form.file_attachable? %>
+    <%= render Post::ImageUploadControlComponent.new(form: f) %>
+  <% end %>
+  <%= f.label :content %>
+  <%= f.text_area :content, autocomplete:'off' %>
+  <div class="actions">
+    <%= f.submit data:{type: :json, disable_with:'Submitting...'} %>
+    <%= image_tag 'loading.svg', class:'loading' %>
+  </div>
+<% end %>

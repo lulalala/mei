@@ -10,12 +10,12 @@
 <% end %>
 
 <div class="header">
-  <%= render_cell(:post, :form, @board.topics.build) %>
+  <%= render Post::FormComponent.new(topic: @board.topics.build) %>
   <%= render_custom_partial :after_form %>
 </div>
 
 <div class="main">
-  <%= render_cell_collection :topic, :show, @topics, omit:true %>
+  <%= render Topic::ShowComponent.with_collection(@topics, omit: true) %>
   <%= paginate @topics %>
 </div>
 

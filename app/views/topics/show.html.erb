@@ -10,8 +10,8 @@
 <% end %>
 
 <div class="header">
-  <%= render_cell :post, :form, @topic %>
+  <%= render Post::FormComponent.new(topic: @topic) %>
   <%= render_custom_partial :after_form %>
 </div>
 
-<%= render_cell :topic, :show, @topic %>
+<%= render Topic::ShowComponent.new(topic: @topic) %>

@@ -17,7 +17,7 @@ module ApplicationHelper
       end
     end
 
-    render_cell(:view_fragment, :show, @board, name)
+    render(ViewFragment::ShowComponent.new(board: @board, name: name))
   end
 
   def current_page

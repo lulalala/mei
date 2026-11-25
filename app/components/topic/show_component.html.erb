@@ -1,0 +1,15 @@
+<section class="topic" data-id="<%= @topic.id %>">
+  <h1 class="break-word"><%= @topic.title %></h1>
+
+  <% if @omit %>
+    <% n_recent_post_only = @topic.board.reply_omit_condition[:n_recent_only] %>
+    <%= render Post::ShowComponent.new(post: @posts.first) %>
+    <span class="notice">
+      <%= @posts.size - 1 - n_recent_post_only %> posts omitted,
+      <%= link_to 'view all', helpers.topic_path(@topic), data:{behavior:'view-omitted'} %>
+    </span>
+    <%= render Post::ShowComponent.with_collection(@posts.last(n_recent_post_only)) %>
+  <% else %>
+    <%= render Post::ShowComponent.with_collection(@posts) %>
+  <% end %>
+</section>

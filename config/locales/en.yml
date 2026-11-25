@@ -36,20 +36,15 @@ en:
         options_raw: Email
     errors:
       models:
-        post:
-          attributes:
-            topic:
-              locked: locked thus reply is not allowed
-
-    adequate_errors:
-      models:
         image:
           attributes:
             image:
+              format: "%{message}" # message is a full sentence (i18n_customize_full_message)
               file_size_too_big: File size is too big.
               invalid_image_file: File is not an image.
         post:
-          no_content: Image or content is required.
           attributes:
+            base:
+              no_content: Image or content is required.
             topic:
-              locked: '%{attribute} locked thus reply is not allowed'
+              locked: locked thus reply is not allowed

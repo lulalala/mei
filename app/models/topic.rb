@@ -14,6 +14,15 @@ class Topic < ApplicationRecord
     TopicCallbackJob.perform_later self
   end
 
+  # Whether the middle posts are hidden on listings (see Omit and the board's reply_omit_condition).
+  def omittable?
+    Omit.omit?(
+      posts.size - 1,
+      board.reply_omit_condition.dig(:n_recent_only),
+      board.reply_omit_condition.dig(:avoid_only_n_hidden)
+    )
+  end
+
   def bump
     now = Time.now
     update_columns(

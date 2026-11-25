@@ -8,7 +8,7 @@ end
 gem 'bundler', '>= 1.8.4'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 6.0.6'
+gem 'rails', '~> 6.1.7'
 # database
 gem 'pg', '~> 1.4.0'
 # Use Puma as the app server
@@ -42,16 +42,14 @@ gem 'sdoc', '~> 1.0', group: :doc
 # Use Capistrano for deployment
 # gem 'capistrano-rails', group: :development
 
-gem 'cells', '~> 3.11.3'
-gem 'cells-collection', '~> 0.0.2'
+gem 'view_component', '~> 3.27'
+gem 'concurrent-ruby', '< 1.3.5' # 1.3.5 breaks Rails < 7.1 (logger); old 1.0.x lacks what view_component requires
 gem 'kaminari', '~> 1.1.1'
 gem 'auto_html', '~> 1.6.4'
 gem 'lulalala_presenter', "~> 0.1.0"
 
-gem 'adequate_errors', '~> 0.1.1'
 gem 'nilify_blanks', '~> 1.2.1'
 
-gem 'migration_comments', '~> 0.4.1'
 gem 'seed-fu', '~> 2.3.6'
 gem 'seedbank', '~> 0.3'
 
@@ -75,7 +73,6 @@ source 'https://rails-assets.org' do
   gem 'rails-assets-blueimp-file-upload', '~> 9.28.0'
 end
 
-gem 'sucker_punch', '~> 2.0.1'
 
 # Reduces boot times through caching; required in config/boot.rb
 gem 'bootsnap', '>= 1.1.0', require: false
