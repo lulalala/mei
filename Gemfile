@@ -67,7 +67,7 @@ source 'https://rails-assets.org' do
   gem 'rails-assets-js-cookie', '~> 2.2.0' # 3.x is CommonJS and breaks the Sprockets bundle
   gem 'rails-assets-jquery', '~> 3.3.1' # transitive dep of blueimp-file-upload; 4.x is untested here
   gem 'rails-assets-normalize.css', '~> 3.0.3'
-  gem 'rails-assets-blueimp-file-upload', '~> 9.28.0'
+  gem 'rails-assets-blueimp-file-upload', '~> 10.32'
 end
 
 

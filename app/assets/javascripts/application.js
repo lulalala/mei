@@ -14,9 +14,9 @@
 //= require js-cookie
 //
 // File upload
-//= require blueimp-file-upload/vendor/jquery.ui.widget.js
-//= require blueimp-file-upload/jquery.iframe-transport.js
-//= require blueimp-file-upload/jquery.fileupload.js
+//= require blueimp-file-upload/js/vendor/jquery.ui.widget.js
+//= require blueimp-file-upload/js/jquery.iframe-transport.js
+//= require blueimp-file-upload/js/jquery.fileupload.js
 //
 //= require unobtrusive_flash
 //= require unobtrusive_flash_ui

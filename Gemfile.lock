@@ -1,14 +1,7 @@
 GEM
   remote: https://rails-assets.org/
   specs:
-    rails-assets-blueimp-canvas-to-blob (3.29.0)
-    rails-assets-blueimp-file-upload (9.28.0)
-      rails-assets-blueimp-canvas-to-blob (>= 2.1.1)
-      rails-assets-blueimp-load-image (>= 1.13.0)
-      rails-assets-blueimp-tmpl (>= 2.5.4)
-      rails-assets-jquery (>= 1.6)
-    rails-assets-blueimp-load-image (5.16.0)
-    rails-assets-blueimp-tmpl (3.12.0)
+    rails-assets-blueimp-file-upload (10.32.0)
     rails-assets-jquery (3.3.1)
     rails-assets-js-cookie (2.2.1)
     rails-assets-normalize.css (3.0.3)
@@ -398,7 +391,7 @@ DEPENDENCIES
   psych (< 4)
   puma (~> 5.6)
   rails (~> 7.0.8)
-  rails-assets-blueimp-file-upload (~> 9.28.0)!
+  rails-assets-blueimp-file-upload (~> 10.32)!
   rails-assets-jquery (~> 3.3.1)!
   rails-assets-js-cookie (~> 2.2.0)!
   rails-assets-normalize.css (~> 3.0.3)!
