@@ -8,7 +8,7 @@ end
 gem 'bundler', '>= 1.8.4'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 8.0.0'
+gem 'rails', '~> 8.1.0'
 gem 'sprockets-rails' # no longer a dependency of rails 7
 # database
 gem 'pg', '~> 1.4.0'
