@@ -32,7 +32,7 @@ class PruneJob < ActiveJob::Base
     selector_options = (prune[:selector_options] || {}).to_h.symbolize_keys
     remover_options = (prune[:remover_options] || {}).to_h.symbolize_keys
 
-    ids = selector_class.new(board, per_page * max_page, selector_options).perform
-    remover_class.new(board, ids, remover_options).perform
+    ids = selector_class.new(board, per_page * max_page, **selector_options).perform
+    remover_class.new(board, ids, **remover_options).perform
   end
 end
