@@ -7,6 +7,7 @@ RSpec.describe 'Dropping images on the post form', type: :feature, js: true do
   let(:files) { Rails.root.join('spec/fixtures/files') }
   let(:jpg) { files.join('sample.jpg').to_s }
   let(:png) { files.join('sample2.png').to_s }
+  let(:webp) { files.join('sample.webp').to_s }
   let(:txt) { files.join('not_an_image.txt').to_s }
 
   let(:zone) { find('.file-section') }
@@ -78,6 +79,13 @@ RSpec.describe 'Dropping images on the post form', type: :feature, js: true do
 
     after_reload { expect(page).to have_content('late upload') } # submitted once it finished
     expect(Post.last.images.size).to eq(1)
+  end
+
+  it 'accepts a webp image' do
+    zone.drop(webp)
+
+    expect(page).to have_css('.file-section .status', text: '1 uploaded')
+    expect(image_ids.size).to eq(1)
   end
 
   it 'accumulates files from successive drops' do

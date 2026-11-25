@@ -47,7 +47,7 @@ class ImageUploader < CarrierWave::Uploader::Base
     if model.remote_url.present?
       nil # extension check moved to Image model
     else
-      %w(jpg jpeg gif png)
+      %w(jpg jpeg gif png webp)
     end
   end
 

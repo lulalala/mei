@@ -20,6 +20,30 @@ RSpec.describe Image, type: :model do
     end
   end
 
+  describe 'a webp image' do
+    let(:path) { Rails.root.join('spec/fixtures/files/sample.webp') }
+    after { Image.find_each(&:remove_image!) }
+
+    it 'is accepted as an upload, with a thumbnail' do
+      image = Image.create!(image: Rack::Test::UploadedFile.new(path, 'image/webp'))
+
+      expect(File.extname(image.image.current_path)).to eq('.webp')
+      expect([image.width, image.height]).to eq([120, 80])
+      expect(File.exist?(image.image.thumb.current_path)).to eq(true)
+    end
+
+    it 'is accepted from a remote url' do
+      bytes = File.binread(path)
+      serve_remote_image(prefix: bytes, size: bytes.bytesize)
+
+      image = Image.new(remote_image_url: 'http://images.example.com/cat.webp')
+
+      expect(image).to be_valid
+      image.save!
+      expect([image.width, image.height]).to eq([120, 80])
+    end
+  end
+
   describe 'an animated gif' do
     let(:gif) { Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/animated.gif'), 'image/gif') }
     subject { Image.create!(image: gif) }
