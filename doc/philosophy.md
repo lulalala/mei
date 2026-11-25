@@ -3,7 +3,7 @@
 ## Focus on UX
 Usability is top priority. Don't make users do unnecessary work.
 ## Customizable
-- Hierarchical configuration (global, board, post) with default.
+- Hierarchical configuration (global, board, post) with default
 - Policies can be swapped by naming a class in config (selector/remover pruners).
 - Site-specific HTML goes in custom partial slots (`render_custom_partial`), not core templates.
 - Post options are modules added to a single post (`Post::Extension::Sage`). Keep core methods small enough that an option can override one step.
