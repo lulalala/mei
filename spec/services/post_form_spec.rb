@@ -59,7 +59,7 @@ describe PostForm do
   describe ".valid?" do
     context "topic is invalid" do
       before do
-        subject.topic.stub(:valid?).and_return(false)
+        allow(subject.topic).to receive(:valid?).and_return(false)
       end
       it "returns false" do
         subject.valid?.should == false

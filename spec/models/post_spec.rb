@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Post, type: :model do
   before do
-    subject.stub(:board) { FactoryBot.create(:board) }
+    allow(subject).to receive(:board) { FactoryBot.create(:board) }
   end
   describe '#options_raw=' do
     it 'analyze value' do

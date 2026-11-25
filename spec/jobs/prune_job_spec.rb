@@ -7,7 +7,7 @@ describe PruneJob do
       FactoryBot.create(:topic, board: board)
     end
 
-    board.stub(:config) {
+    allow(board).to receive(:config) {
       Settei::Base.new({
         'pagination' => {
           'per_page' => 2,
