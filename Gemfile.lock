@@ -187,7 +187,7 @@ GEM
     loofah (2.25.3)
       crass (~> 1.0.2)
       nokogiri (>= 1.19.5)
-    lulalala_presenter (0.1.0)
+    lulalala_presenter (0.1.1)
     lumberjack (1.4.2)
     mail (2.9.1)
       logger
@@ -405,7 +405,7 @@ DEPENDENCIES
   json (~> 2.0)
   kaminari (~> 1.2.2)
   listen (>= 3.0.5, < 3.2)
-  lulalala_presenter (~> 0.1.0)
+  lulalala_presenter (~> 0.1.1)
   mini_magick (~> 4.9)
   mysql2 (~> 0.5.1)
   nilify_blanks (~> 1.2.1)
