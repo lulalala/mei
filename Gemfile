@@ -23,7 +23,7 @@ gem 'terser', '~> 1.2'
 # gem 'therubyracer', platforms: :ruby
 
 # Use jquery as the JavaScript library
-gem 'jquery-rails', '~> 4.3.1'
+gem 'jquery-rails', '~> 4.6'
 gem 'jquery-rails-cdn', '~> 1.0.3'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'json', '~> 2.0'
