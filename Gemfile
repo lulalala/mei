@@ -8,7 +8,7 @@ end
 gem 'bundler', '>= 1.8.4'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.2.0'
+gem 'rails', '~> 8.0.0'
 gem 'sprockets-rails' # no longer a dependency of rails 7
 # database
 gem 'pg', '~> 1.4.0'
@@ -91,7 +91,7 @@ group :development, :test do
 end
 
 group :test, :darwin do
-  gem 'rspec-rails', '~> 6.0'
+  gem 'rspec-rails', '~> 7.1'
   gem 'guard-rspec', '~> 4.7'
   gem 'rb-fsevent', '~> 0.10.2'
   gem 'factory_bot_rails', '~> 6.2'
