@@ -98,7 +98,7 @@ private
       url = url.first
       next if (line.sub(url,'').strip).size > 0
 
-      image = images.find_by(remote_image_url: url)
+      image = images.find_by(remote_url: url)
       if !image
         image = Image.create(remote_image_url: url)
         next if !image.valid?

@@ -27,6 +27,20 @@ RSpec.describe 'Posting an image url', type: :request do
     expect(reply.content_html).to include('class="img"')
   end
 
+  # There is no way to edit a post in the UI, but saving one again with the
+  # same url must not download the image a second time.
+  it 'reuses the image when an existing post is saved again with the same url' do
+    serve_remote_image
+    reply = reply_with(url)
+
+    ActiveDecorator::ViewContext.run_with(controller.view_context) do
+      expect { reply.update!(content: "#{url}\nand a second line") }.not_to change { Image.count }
+    end
+
+    expect(reply.reload.images.size).to eq(1)
+    expect(reply.content_html).to include('class="img"')
+  end
+
   it 'leaves a url that is not an image as a plain link' do
     serve_remote_image(prefix: '<html>not an image</html>')
 
