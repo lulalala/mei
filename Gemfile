@@ -12,7 +12,7 @@ gem 'rails', '~> 6.1.7'
 # database
 gem 'pg', '~> 1.4.0'
 # Use Puma as the app server
-gem 'puma', '~> 3.12'
+gem 'puma', '~> 5.6'
 # Use SCSS for stylesheets
 gem 'sass-rails', '~> 5.0.7'
 # Use Uglifier as compressor for JavaScript assets
@@ -44,7 +44,7 @@ gem 'sdoc', '~> 1.0', group: :doc
 
 gem 'view_component', '~> 3.27'
 gem 'concurrent-ruby', '< 1.3.5' # 1.3.5 breaks Rails < 7.1 (logger); old 1.0.x lacks what view_component requires
-gem 'kaminari', '~> 1.1.1'
+gem 'kaminari', '~> 1.2.2'
 gem 'auto_html', '~> 1.6.4'
 gem 'lulalala_presenter', "~> 0.1.0"
 
@@ -79,7 +79,7 @@ gem 'bootsnap', '>= 1.1.0', require: false
 
 group :development do
   # Access an IRB console on exception pages or by using <%= console %> anywhere in the code.
-  gem 'web-console', '>= 3.3.0'
+  gem 'web-console', '>= 4.1'
   gem 'listen', '>= 3.0.5', '< 3.2'
 end
 
@@ -87,11 +87,11 @@ group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
   # Adds support for Capybara system testing and selenium driver
-  gem 'capybara', '~> 3.39.0'
-  gem 'selenium-webdriver', '~> 4.9.0' # last version supporting Ruby 2.7
+  gem 'capybara', '~> 3.40'
+  gem 'selenium-webdriver', '~> 4.11'
 
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
-  gem 'spring'
+  gem 'spring', '~> 2.1'
   gem 'spring-watcher-listen', '~> 2.0.0'
 
   gem 'mysql2', '~> 0.5.1' # Sequel Pro is too good that I can't escape MySQL
