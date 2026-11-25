@@ -52,26 +52,60 @@ RSpec.describe Image, type: :model do
   end
 
   describe '#remote_image_url=' do
-    let(:url) { 'http://example.com/a.jpg' }
-    let(:checker) { double(content_length: 1.kilobyte, type: :jpeg) }
-    before { allow(RemoteImageChecker).to receive(:new).with(url).and_return(checker) }
+    let(:url) { 'http://images.example.com/cat.png' }
+    after { Image.find_each(&:remove_image!) }
+
+    it 'downloads the image and stores it like an upload' do
+      serve_remote_image
+
+      image = Image.new(remote_image_url: url)
+
+      expect(image).to be_valid
+      image.save!
+      expect(File.exist?(image.image.current_path)).to eq(true)
+      expect([image.width, image.height]).to eq([1, 1])
+    end
 
     it 'remembers the source url' do
+      serve_remote_image
+
       expect(Image.new(remote_image_url: url).remote_url).to eq(url)
     end
 
+    it 'names the file after the url, and adds an extension when it has none' do
+      serve_remote_image
+
+      expect(Image.new(remote_image_url: 'http://images.example.com/cat.png').image.file.filename).to eq('cat.png')
+      expect(Image.new(remote_image_url: 'http://images.example.com/photo').image.file.filename).to eq('photo.png')
+    end
+
     it 'rejects files over 5MB' do
-      allow(checker).to receive(:content_length).and_return(6.megabytes)
+      serve_remote_image(size: 6.megabytes, headers: { 'Content-Length' => 6.megabytes.to_s })
+
       image = Image.new(remote_image_url: url)
+
       expect(image).not_to be_valid
       expect(image.errors.added?(:image, :file_size_too_big)).to eq(true)
     end
 
     it 'rejects content that is not an image' do
-      allow(checker).to receive(:type).and_return(nil)
+      serve_remote_image(prefix: '<html>not an image</html>')
+
       image = Image.new(remote_image_url: url)
+
       expect(image).not_to be_valid
       expect(image.errors.added?(:image, :invalid_image_file)).to eq(true)
+    end
+
+    it 'clears an earlier refusal when a good url is assigned' do
+      serve_remote_image(prefix: '<html>not an image</html>')
+      image = Image.new(remote_image_url: url)
+      expect(image).not_to be_valid
+
+      serve_remote_image
+      image.remote_image_url = url
+
+      expect(image).to be_valid
     end
   end
 end
