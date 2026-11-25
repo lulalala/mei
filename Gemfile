@@ -102,4 +102,3 @@ end
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 
 gem 'sqlite3', '~> 1.6.0', group: :test # local test DB; no server needed
-gem 'psych', '< 4' # YAML.load with aliases (settei); revisit in the Rails 7.1 step
