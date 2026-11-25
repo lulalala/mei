@@ -1,4 +1,4 @@
 //= link_tree ../images
 //= link application.js
 //= link application.css
-//= link jquery.js
+//= link jquery3.js
