@@ -43,7 +43,7 @@ class ImageUploader < CarrierWave::Uploader::Base
 
   # Add a white list of extensions which are allowed to be uploaded.
   # For images you might use something like this:
-  def extension_white_list
+  def extension_allowlist
     if model.remote_image_url.present?
       nil # extension check moved to Image model
     else
