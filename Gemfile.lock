@@ -127,8 +127,7 @@ GEM
     factory_bot_rails (6.4.3)
       factory_bot (~> 6.4)
       railties (>= 5.0.0)
-    fastimage (1.7.0)
-      addressable (~> 2.3, >= 2.3.5)
+    fastimage (2.4.3)
     ffi (1.17.4-arm64-darwin)
     formatador (1.2.3)
       reline
@@ -397,7 +396,7 @@ DEPENDENCIES
   capybara (~> 3.40)
   carrierwave (~> 3.1)
   factory_bot_rails (~> 6.2)
-  fastimage (~> 1.7.0)
+  fastimage (~> 2.4)
   guard-rspec (~> 4.7)
   jbuilder (~> 2.5)
   jquery-rails (~> 4.6)

@@ -20,6 +20,12 @@ class RemoteImageFetcher
   # Enough for FastImage to recognise every supported format.
   SNIFF_BYTES = 16.kilobytes
 
+  # FastImage (2.x) recognises these, but nothing downstream can process or
+  # display them yet (ImageMagick delegates, browsers), and ImageMagick would
+  # raise on the file. Refused, as they were before FastImage learned them.
+  # A stop-gap: an explicit list of accepted types should replace this.
+  NOT_YET_SUPPORTED = %i[avif heic jxl].freeze
+
   Result = Struct.new(:file, :type, :error) do
     def success?
       error.nil?
@@ -116,8 +122,10 @@ private
     [nil, :invalid_image_file]
   end
 
+  # @return [Symbol, nil] the type, or nil if unrecognised or not supported yet
   def sniff(head)
-    FastImage.type(StringIO.new(head)) if head.present?
+    type = FastImage.type(StringIO.new(head)) if head.present?
+    type unless NOT_YET_SUPPORTED.include?(type)
   end
 
   def now

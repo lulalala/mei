@@ -115,6 +115,15 @@ RSpec.describe Image, type: :model do
       expect(image.errors.added?(:image, :invalid_image_file)).to eq(true)
     end
 
+    it 'refuses a recognised format it cannot process yet, without raising' do
+      serve_remote_image(prefix: "\x00\x00\x00\x1Cftypavif\x00\x00\x00\x00avifmif1miaf".b + ("\x00".b * 64))
+
+      image = Image.new(remote_image_url: url)
+
+      expect(image).not_to be_valid
+      expect(image.errors.added?(:image, :invalid_image_file)).to eq(true)
+    end
+
     it 'clears an earlier refusal when a good url is assigned' do
       serve_remote_image(prefix: '<html>not an image</html>')
       image = Image.new(remote_image_url: url)

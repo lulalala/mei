@@ -105,6 +105,23 @@ RSpec.describe RemoteImageFetcher do
       expect(responses.sum(&:bytes_read)).to be <= described_class::SNIFF_BYTES + 16.kilobytes
     end
 
+    # FastImage recognises these, but nothing downstream can process or show
+    # them yet (ImageMagick delegates, browsers): ImageMagick would fail on
+    # the file and the visitor's post with it. Refused until the allowlist of
+    # accepted types decides otherwise.
+    {
+      avif: "\x00\x00\x00\x1Cftypavif\x00\x00\x00\x00avifmif1miaf".b,
+      heic: "\x00\x00\x00\x18ftypheic\x00\x00\x00\x00heicmif1".b,
+      'jpeg xl codestream': "\xFF\x0A".b,
+      'jpeg xl container': "\x00\x00\x00\x0CJXL \r\n\x87\n".b
+    }.each do |name, signature|
+      it "refuses #{name}, which is recognised but not supported yet" do
+        serve_remote_image(prefix: signature + ("\x00".b * 64))
+
+        expect(fetch[:error]).to eq(:invalid_image_file)
+      end
+    end
+
     it 'refuses an error page' do
       response = Net::HTTPNotFound.new('1.1', '404', 'Not Found')
       allow(SsrfFilter).to receive(:get) { |*, &block| block.call(response); response }
