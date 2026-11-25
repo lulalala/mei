@@ -20,6 +20,24 @@ RSpec.describe Image, type: :model do
     end
   end
 
+  describe 'an animated gif' do
+    let(:gif) { Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/animated.gif'), 'image/gif') }
+    subject { Image.create!(image: gif) }
+    after { subject.remove_image! }
+
+    def frames(path)
+      MiniMagick::Image.new(path).layers.size
+    end
+
+    it 'keeps the animation in the original' do
+      expect(frames(subject.image.current_path)).to eq(2)
+    end
+
+    it 'has a still thumbnail (one frame, marked as a gif)' do
+      expect(frames(subject.image.thumb.current_path)).to eq(1)
+    end
+  end
+
   it 'rejects a non-image extension' do
     txt = Rack::Test::UploadedFile.new(Rails.root.join('Gemfile'), 'text/plain')
     expect(Image.new(image: txt)).not_to be_valid

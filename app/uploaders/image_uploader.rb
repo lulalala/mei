@@ -53,14 +53,17 @@ class ImageUploader < CarrierWave::Uploader::Base
 
   # Override the filename of the uploaded files:
   # Avoid using model.id or version_name here, see uploader/store.rb for details.
+  #
+  # Once an image is stored its name is kept. original_filename only exists
+  # while a new file is being uploaded, so it must not guard the stored name
+  # (CarrierWave 3 warns about that).
   def filename
+    stored = model && model.read_attribute(mounted_as)
+    return stored if stored.present?
+
     if original_filename
-      if model && model.read_attribute(mounted_as).present?
-        model.read_attribute(mounted_as)
-      else
-        base = file.send(:split_extension, original_filename).first
-        "#{Time.now.to_i}_#{base[0..16]}.#{get_extension}"
-      end
+      base = file.send(:split_extension, original_filename).first
+      "#{Time.now.to_i}_#{base[0..16]}.#{get_extension}"
     end
   end
 
@@ -70,7 +73,7 @@ class ImageUploader < CarrierWave::Uploader::Base
 
   def watermark
     manipulate! do |img|
-      return img if !img.mime_type.include?('gif')
+      return img unless img.type == 'GIF'
 
       img.combine_options do |cmd|
         cmd.gravity 'SouthEast'
@@ -84,7 +87,7 @@ class ImageUploader < CarrierWave::Uploader::Base
 
   def remove_animation
     manipulate! do |img|
-      if img.mime_type.match /gif/
+      if img.type == 'GIF'
         img.collapse!
       end
       img
