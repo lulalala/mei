@@ -1,4 +1,5 @@
 require 'auto_html/filters/quote'
+require 'auto_html/filters/simple_format_override'
 
 class Post < ApplicationRecord
   belongs_to :topic, inverse_of: :posts
