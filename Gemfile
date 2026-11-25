@@ -8,7 +8,7 @@ end
 gem 'bundler', '>= 1.8.4'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.1.0'
+gem 'rails', '~> 7.2.0'
 gem 'sprockets-rails' # no longer a dependency of rails 7
 # database
 gem 'pg', '~> 1.4.0'
@@ -40,7 +40,6 @@ gem 'sdoc', '~> 1.0', group: :doc
 # gem 'capistrano-rails', group: :development
 
 gem 'view_component', '~> 3.27'
-gem 'concurrent-ruby', '< 1.3.5' # 1.3.5 breaks Rails < 7.1 (logger); old 1.0.x lacks what view_component requires
 gem 'kaminari', '~> 1.2.2'
 gem 'auto_html', '~> 1.6.4'
 gem 'lulalala_presenter', "~> 0.1.0"
