@@ -3,10 +3,11 @@ class Board < ApplicationRecord
 
   serialize :config, BoardConfigSerializer
   def config
-    @cascaded_config ||= Setting.dig_and_wrap(:board).tap do |c|
-      if board_config = super
-        c.merge(board_config)
-      end
+    @cascaded_config ||= begin
+      global_config = Setting.dig_and_wrap(:board)
+      board_config = super
+      # Settei::Base#merge returns a new object instead of mutating.
+      board_config ? global_config.merge(board_config) : global_config
     end
   end
 
