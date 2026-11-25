@@ -41,9 +41,11 @@ Rails.application.configure do
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
   # config.force_ssl = true
 
-  # Use the lowest log level to ensure availability of diagnostic information
-  # when problems arise.
-  config.log_level = :debug
+  # Log what happens, not every detail: :debug also writes SQL, params and
+  # render timings of every request, which is a lot of noise (and personal
+  # data in the log) on a busy board. Raise it to :debug temporarily when
+  # diagnosing a problem.
+  config.log_level = :info
 
   # Prepend all log lines with the following tags.
   config.log_tags = [ :request_id ]
