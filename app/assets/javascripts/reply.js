@@ -20,7 +20,7 @@
         const textArea = replyContainer.find('textarea');
         if (currentTopicId === topicId) {
           if (pos === 1) {
-            textArea.focus();
+            textArea.trigger('focus');
           } else {
             insertRef(textArea, pos);
           }
@@ -45,7 +45,7 @@
       t = t + "\n";
     }
     t = t + `> ${ref}\n`;
-    textarea.val(t).focus();
+    textarea.val(t).trigger('focus');
     textarea[0].scrollTop = textarea[0].scrollHeight;
   }
 
@@ -65,7 +65,7 @@
 
   function prepareHideLink() {
     const replyContainer = $('#reply-container');
-    replyContainer.find('.actions a.hide-link').click(function () {
+    replyContainer.find('.actions a.hide-link').on('click', function () {
       replyContainer.hide();
     });
   }

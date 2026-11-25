@@ -67,7 +67,7 @@ class ImageUpload {
   submitForm() {
     if (this.waitingForUpload && this.getInput().fileupload('active') === 0) {
       this.waitingForUpload = false;
-      this.form.submit();
+      this.form.trigger('submit');
     }
   }
 
