@@ -1,0 +1,51 @@
+require 'rails_helper'
+
+RSpec.describe Image, type: :model do
+  let(:file) { Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/sample.jpg'), 'image/jpeg') }
+
+  describe 'upload' do
+    subject { Image.create!(image: file) }
+    after { subject.remove_image! }
+
+    it 'stores the file with a thumbnail and records dimensions' do
+      expect(File.exist?(subject.image.current_path)).to eq(true)
+      expect(File.exist?(subject.image.thumb.current_path)).to eq(true)
+      expect([subject.width, subject.height]).to eq([120, 80])
+      expect([subject.thumb_width, subject.thumb_height]).to eq([250, 167]) # resize_to_fit upscales
+    end
+
+    it 'reports the size of its directory in bytes' do
+      skip 'needs GNU du (-b)' unless system('du -b . > /dev/null 2>&1')
+      expect(subject.file_size).to be > File.size(subject.image.current_path)
+    end
+  end
+
+  it 'rejects a non-image extension' do
+    txt = Rack::Test::UploadedFile.new(Rails.root.join('Gemfile'), 'text/plain')
+    expect(Image.new(image: txt)).not_to be_valid
+  end
+
+  describe '#remote_image_url=' do
+    let(:url) { 'http://example.com/a.jpg' }
+    let(:checker) { double(content_length: 1.kilobyte, type: :jpeg) }
+    before { allow(FastImage).to receive(:new).with(url).and_return(checker) }
+
+    it 'remembers the source url' do
+      expect(Image.new(remote_image_url: url).remote_url).to eq(url)
+    end
+
+    it 'rejects files over 5MB' do
+      allow(checker).to receive(:content_length).and_return(6.megabytes)
+      image = Image.new(remote_image_url: url)
+      expect(image).not_to be_valid
+      expect(image.errors.added?(:image, :file_size_too_big)).to eq(true)
+    end
+
+    it 'rejects content that is not an image' do
+      allow(checker).to receive(:type).and_return(nil)
+      image = Image.new(remote_image_url: url)
+      expect(image).not_to be_valid
+      expect(image.errors.added?(:image, :invalid_image_file)).to eq(true)
+    end
+  end
+end

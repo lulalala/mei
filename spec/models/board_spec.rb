@@ -25,5 +25,23 @@ RSpec.describe Board, type: :model do
       board2.config.dig(:foo).should == 1
       board1.config.dig(:foo).should == 7
     end
+
+    it "persists board config through the serializer" do
+      board = FactoryBot.create(:board, config: {'foo' => 7})
+      expect(Board.find(board.id).config.dig(:foo)).to eq(7)
+      expect(Board.find(board.id).read_attribute(:config)).to eq('foo' => 7)
+    end
+
+    it "treats blank config as empty" do
+      board = FactoryBot.create(:board, config: '')
+      expect(board.reload.read_attribute(:config)).to eq({})
+    end
+
+    it "replaces nested keys wholesale (shallow merge)" do
+      Setting.dig('board')['pagination'] = {'per_page' => 5, 'max_page' => 9}
+      board = FactoryBot.build(:board, config: {'pagination' => {'per_page' => 50}})
+      expect(board.config.dig(:pagination, :per_page)).to eq(50)
+      expect(board.config.dig(:pagination, :max_page)).to be_nil
+    end
   end
 end

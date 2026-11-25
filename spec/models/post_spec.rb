@@ -59,4 +59,31 @@ RSpec.describe Post, type: :model do
       expect(subject.errors.added?(:topic, :locked)).to eq(true)
     end
   end
+
+  describe 'persistence' do
+    let(:topic) { FactoryBot.create(:topic) }
+
+    it 'round-trips options as an array' do
+      post = Post.create!(topic: topic, content: 'hi', options_raw: 'sage')
+      expect(post.reload.options).to eq(['sage'])
+    end
+
+    it 'requires content or an image' do
+      post = Post.new(topic: topic, content: '')
+      expect(post.save).to eq(false)
+      expect(post.errors.added?(:base, :no_content)).to eq(true)
+    end
+
+    it 'assigns increasing positions and bumps the topic' do
+      first = Post.create!(topic: topic, content: 'a')
+      second = Post.create!(topic: topic, content: 'b')
+      expect([first.pos, second.pos]).to eq([1, 2])
+      expect(topic.reload.max_pos).to eq(2)
+    end
+
+    it 'escapes html in content' do
+      post = Post.create!(topic: topic, content: '<script>x</script>')
+      expect(post.content_html).not_to include('<script>')
+    end
+  end
 end
