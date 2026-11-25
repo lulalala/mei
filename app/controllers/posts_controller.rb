@@ -1,6 +1,4 @@
 class PostsController < ApplicationController
-  before_action :set_post, only: [:destroy]
-
   # POST /posts
   # For creating new topic or replying
   def create
@@ -42,20 +40,5 @@ class PostsController < ApplicationController
     end
 
     render layout:false
-  end
-
-  # DELETE /posts/1
-  def destroy
-    @post.destroy
-    respond_to do |format|
-      format.html { redirect_to posts_url, notice: 'Post was successfully destroyed.' }
-    end
-  end
-
-private
-
-  # Use callbacks to share common setup or constraints between actions.
-  def set_post
-    @post = Post.find(params[:id])
   end
 end

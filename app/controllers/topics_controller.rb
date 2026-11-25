@@ -1,5 +1,5 @@
 class TopicsController < ApplicationController
-  before_action :set_topic, only: [:show, :omitted, :destroy]
+  before_action :set_topic, only: [:show, :omitted]
 
   # GET /topics
   def index
@@ -10,14 +10,6 @@ class TopicsController < ApplicationController
 
   # GET /topics/1
   def show
-  end
-
-  # DELETE /topics/1
-  def destroy
-    @topic.destroy
-    respond_to do |format|
-      format.html { redirect_to topics_url, notice: 'Topic was successfully destroyed.' }
-    end
   end
 
   # GET /topics/1/omitted
