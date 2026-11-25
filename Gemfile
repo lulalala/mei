@@ -8,11 +8,11 @@ end
 gem 'bundler', '>= 1.8.4'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '5.2.0'
+gem 'rails', '~> 5.2.8'
 # database
-gem 'pg', '~> 0.18.2'
+gem 'pg', '~> 1.4.0'
 # Use Puma as the app server
-gem 'puma', '~> 3.11.2'
+gem 'puma', '~> 3.12'
 # Use SCSS for stylesheets
 gem 'sass-rails', '~> 5.0.7'
 # Use Uglifier as compressor for JavaScript assets
@@ -29,12 +29,12 @@ gem 'coffee-rails', '~> 4.2.2'
 gem 'turbolinks'
 gem 'jquery-turbolinks', '~> 2.1.0'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
-gem 'json', '~> 1.8.6'
+gem 'json', '~> 2.0'
 gem 'jbuilder', '~> 2.5'
 # Use Redis adapter to run Action Cable in production
 # gem 'redis', '~> 3.0'
 # bundle exec rake doc:rails generates the API under doc/api.
-gem 'sdoc', '~> 0.4.2', group: :doc
+gem 'sdoc', '~> 1.0', group: :doc
 
 # Use ActiveModel has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
@@ -110,3 +110,9 @@ end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
+
+# Pinned to last releases supporting Ruby 2.7 (temporary, for running the app on a modern machine)
+gem 'ffi', '~> 1.15.5'
+gem 'nokogiri', '~> 1.13.10'
+gem 'sqlite3', '~> 1.6.0', group: :test # local test DB; no server needed
+gem 'psych', '< 4' # YAML.load with aliases (settei); revisit in the Rails 7.1 step

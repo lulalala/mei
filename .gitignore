@@ -30,3 +30,5 @@
 /app/views/partials
 
 /config/environments/*.yml
+/vendor/bundle
+
