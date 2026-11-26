@@ -77,7 +77,7 @@ gem 'bootsnap', '>= 1.1.0', require: false
 group :development do
   # Access an IRB console on exception pages or by using <%= console %> anywhere in the code.
   gem 'web-console', '>= 4.1'
-  gem 'listen', '>= 3.0.5', '< 3.2'
+  gem 'listen', '~> 3.5'
 end
 
 group :development, :test do
@@ -94,7 +94,7 @@ end
 group :test, :darwin do
   gem 'rspec-rails', '~> 7.1'
   gem 'guard-rspec', '~> 4.7'
-  gem 'rb-fsevent', '~> 0.10.2'
+  gem 'rb-fsevent', '~> 0.11'
   gem 'factory_bot_rails', '~> 6.2'
   gem 'timecop', '~> 0.9.1'
 end
