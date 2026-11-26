@@ -16,3 +16,4 @@ Plain Rails, plus a form object (`PostForm`), components, presenters, and small 
 ## Light stack
 Everything runs in one process: jobs run in-process and files are stored on local disk. Be cautious with dependencies and drop ones that get in the way.
 - Don't copy third-party code into the repo if upstream is maintained. We would own its upkeep and stop getting its fixes. Work with the dependency as released.
+- Prefer upgrading a dependency to a local workaround for its bug.
