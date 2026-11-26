@@ -57,13 +57,19 @@ class ImageUploader < CarrierWave::Uploader::Base
   # Once an image is stored its name is kept. original_filename only exists
   # while a new file is being uploaded, so it must not guard the stored name
   # (CarrierWave 3 warns about that).
+  #
+  # While a new file waits to be stored, CarrierWave 3 puts a placeholder
+  # (cache_name) in the column, which is not a stored name.
+  #
+  # The time comes from cache_id, which the original and its versions share,
+  # so they get the same name even if the clock moves on between them.
   def filename
     stored = model && model.read_attribute(mounted_as)
-    return stored if stored.present?
+    return stored if stored.present? && stored != cache_name
 
     if original_filename
       base = file.send(:split_extension, original_filename).first
-      "#{Time.now.to_i}_#{base[0..16]}.#{get_extension}"
+      "#{cache_id.to_i}_#{base[0..16]}.#{get_extension}"
     end
   end
 
