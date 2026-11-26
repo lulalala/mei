@@ -85,5 +85,14 @@ RSpec.describe Post, type: :model do
       post = Post.create!(topic: topic, content: '<script>x</script>')
       expect(post.content_html).not_to include('<script>')
     end
+
+    it 'wraps paragraphs, turns single newlines into <br /> and keeps the quote tag' do
+      post = Post.new(content: "one\ntwo\n\n> three")
+      expect(post.content_html).to eq("<p>one\n<br />two</p>\n\n<p><quote>&gt; three</quote>\n</p>")
+    end
+
+    it 'renders no html for whitespace-only content' do
+      expect(Post.new(content: "  \n ").content_html).to eq('')
+    end
   end
 end

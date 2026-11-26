@@ -1,5 +1,5 @@
 require 'auto_html/filters/quote'
-require 'auto_html/filters/simple_format_override'
+require 'auto_html/filters/youtube'
 
 class Post < ApplicationRecord
   belongs_to :topic, inverse_of: :posts
@@ -15,12 +15,21 @@ class Post < ApplicationRecord
 
   nilify_blanks
 
-  auto_html_for :content do
-    html_escape
-    quote
-    youtube
-    link :target => "_blank", :rel => "nofollow"
-    simple_format
+  CONTENT_FORMAT = AutoHtml::Pipeline.new(
+    AutoHtml::HtmlEscape.new,
+    AutoHtml::Quote.new,
+    AutoHtml::Youtube.new,
+    AutoHtml::Link.new(target: '_blank', rel: 'nofollow'),
+    AutoHtml::SimpleFormat.new
+  )
+
+  def content=(value)
+    super
+    self.content_html = value.blank? ? '' : CONTENT_FORMAT.call(value)
+  end
+
+  def content_html
+    super&.html_safe
   end
 
   delegate :board, to: :topic

@@ -1,3 +1,7 @@
-AutoHtml.add_filter(:newline_to_br) do |text, options|
-  text.gsub(/(?:\n\r?|\r\n?)/, "<br/>\n")
+module AutoHtml
+  class NewlineToBr
+    def call(text)
+      text.gsub(/(?:\n\r?|\r\n?)/, "<br/>\n")
+    end
+  end
 end
