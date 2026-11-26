@@ -54,7 +54,7 @@ gem 'settei', '~> 0.1.3'
 
 gem 'unobtrusive_flash', '~> 3.3.1'
 
-gem 'sitemap_generator', '~> 5.0.5'
+gem 'sitemap_generator', '~> 7.1'
 
 # Image
 gem 'mini_magick', '~> 5.4'
