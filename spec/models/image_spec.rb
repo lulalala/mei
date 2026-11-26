@@ -14,9 +14,9 @@ RSpec.describe Image, type: :model do
       expect([subject.thumb_width, subject.thumb_height]).to eq([250, 167]) # resize_to_fit upscales
     end
 
-    it 'reports the size of its directory in bytes' do
-      skip 'needs GNU du (-b)' unless system('du -b . > /dev/null 2>&1')
-      expect(subject.file_size).to be > File.size(subject.image.current_path)
+    it 'reports the total size of the original and thumbnail in bytes' do
+      paths = [subject.image.current_path, subject.image.thumb.current_path]
+      expect(subject.file_size).to eq(paths.sum { |path| File.size(path) })
     end
   end
 

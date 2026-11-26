@@ -28,14 +28,9 @@ class Image < ApplicationRecord
     end
   end
 
-  # @return file size in bytes
-  #
-  # Uses GNU du (-b), so it needs Linux: BSD/macOS du has no -b and the
-  # output is empty, which raises here. Fine for production; on a Mac
-  # install coreutils (gdu) or avoid calling this in development.
+  # @return total size in bytes of the original and its versions
   def file_size
-    result = `du -c -b #{Pathname.new(image.current_path).parent.to_s}`
-    result.lines.last.split("\t").first.to_i
+    [image, *image.versions.values].sum(&:size)
   end
 
 private
