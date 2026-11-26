@@ -92,7 +92,7 @@ group :development, :test do
 end
 
 group :test, :darwin do
-  gem 'rspec-rails', '~> 7.1'
+  gem 'rspec-rails', '~> 8.1'
   gem 'guard-rspec', '~> 4.7'
   gem 'rb-fsevent', '~> 0.11'
   gem 'factory_bot_rails', '~> 6.2'
