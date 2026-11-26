@@ -13,7 +13,7 @@ gem 'sprockets-rails' # no longer a dependency of rails 7
 # database
 gem 'pg', '~> 1.6'
 # Use Puma as the app server
-gem 'puma', '~> 6.4'
+gem 'puma', '~> 8.1'
 # Use Dart Sass for stylesheets (sassc/libsass is deprecated)
 gem 'dartsass-rails', '~> 0.5'
 gem 'sprockets', '~> 4.2'
