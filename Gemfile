@@ -57,7 +57,7 @@ gem 'unobtrusive_flash', '~> 3.3.1'
 gem 'sitemap_generator', '~> 5.0.5'
 
 # Image
-gem 'mini_magick', '~> 4.9'
+gem 'mini_magick', '~> 5.4'
 gem 'carrierwave', '~> 3.1'
 gem 'ssrf_filter', '~> 1.1' # also used directly: RemoteImageChecker
 gem 'fastimage', '~> 2.4'
