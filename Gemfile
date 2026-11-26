@@ -42,6 +42,7 @@ gem 'sdoc', '~> 1.0', group: :doc
 gem 'view_component', '~> 4.0'
 gem 'kaminari', '~> 1.2.2'
 gem 'auto_html', '~> 1.6.4'
+gem 'rexml' # auto_html 1.6 requires it without declaring it
 gem 'lulalala_presenter', "~> 0.1.1"
 
 gem 'nilify_blanks', '~> 1.2.1'

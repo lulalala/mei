@@ -430,6 +430,7 @@ DEPENDENCIES
   rails-assets-js-cookie (~> 2.2.0)!
   rails-assets-normalize.css (~> 3.0.3)!
   rb-fsevent (~> 0.11)
+  rexml
   rspec-rails (~> 7.1)
   sdoc (~> 1.0)
   seed-fu (~> 2.3.6)
