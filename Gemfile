@@ -44,7 +44,7 @@ gem 'kaminari', '~> 1.3'
 gem 'auto_html', '~> 2.2'
 gem 'lulalala_presenter', "~> 0.1.1"
 
-gem 'nilify_blanks', '~> 1.2.1'
+gem 'nilify_blanks', '~> 2.0'
 
 gem 'seed-fu', '~> 2.3.6'
 gem 'seedbank', '~> 0.3'

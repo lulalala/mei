@@ -230,9 +230,9 @@ GEM
       timeout
     net-smtp (0.5.2)
       net-protocol
-    nilify_blanks (1.2.1)
-      activerecord (>= 3.0.0)
-      activesupport (>= 3.0.0)
+    nilify_blanks (2.0.0)
+      activerecord (>= 6.1)
+      activesupport (>= 6.1)
     nio4r (2.7.5)
     nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
@@ -422,7 +422,7 @@ DEPENDENCIES
   lulalala_presenter (~> 0.1.1)
   mini_magick (~> 5.4)
   mysql2 (~> 0.5.1)
-  nilify_blanks (~> 1.2.1)
+  nilify_blanks (~> 2.0)
   pg (~> 1.6)
   puma (~> 8.1)
   rails (~> 8.1.0)
