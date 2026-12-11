@@ -26,6 +26,17 @@ require 'support/fake_remote_server'
 # If you are not using ActiveRecord, you can remove this line.
 ActiveRecord::Migration.maintain_test_schema!
 
+# Browser specs fetch application.css, which needs the Dart Sass output in
+# app/assets/builds (git-ignored). Without it Sprockets falls back to the
+# .sass sources and needs sassc, which is gone. dartsass-rails builds on
+# test:prepare, which rspec does not run, so build here, and only when a
+# feature spec is in the run: other specs pass without the CSS.
+RSpec.configure do |config|
+  config.when_first_matching_example_defined(type: :feature) do
+    system('bin/rails dartsass:build', exception: true)
+  end
+end
+
 RSpec.configure do |config|
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = ["#{::Rails.root}/spec/fixtures"]
