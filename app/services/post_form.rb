@@ -3,7 +3,7 @@ class PostForm
 
   attr_accessor :topic, :post
   delegate :title, :board_id, :file_attachable?, to: :topic
-  delegate :author, :content, :options_raw, :topic_id, :images, :images_attributes=, to: :post
+  delegate :author, :content, :options_raw, :topic_id, :images, to: :post
 
   # To be called right after new().
   # For rendering empty form.
