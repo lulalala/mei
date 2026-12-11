@@ -1,4 +1,4 @@
-<%= form_for(@post_form, url: helpers.posts_path(format: 'json'), remote:true, data:{type: :json}) do |f| %>
+<%= form_for(@post_form, url: helpers.posts_path, remote:true, data:{type: :json}) do |f| %>
   <% if @post_form.new_topic? %>
     <%= f.hidden_field :board_id %>
   <% else %>
