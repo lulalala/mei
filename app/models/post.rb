@@ -100,7 +100,7 @@ private
     content_html_dup = content_html.dup
 
     content.lines.each do |line|
-      url = URI.extract(line)
+      url = URI::RFC2396_PARSER.extract(line)
 
       next if url.size != 1
 
